@@ -1,0 +1,38 @@
+# ev_model.ipynb
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import mean_squared_error
+import pickle
+
+# Load dataset
+df = pd.read_csv("Electric_Vehicle_Population_by_County.csv")
+
+# Basic cleaning
+df.dropna(inplace=True)
+df = df[df['Electric Range'] > 0]
+
+# Encode categorical features
+le_make = LabelEncoder()
+df['Make'] = le_make.fit_transform(df['Make'])
+
+le_model = LabelEncoder()
+df['Model'] = le_model.fit_transform(df['Model'])
+
+le_type = LabelEncoder()
+df['Electric Vehicle Type'] = le_type.fit_transform(df['Electric Vehicle Type'])
+
+# Feature selection
+features = ['Make', 'Model', 'Electric Range', 'Electric Vehicle Type']
+X = df[features]
+y = df['Electric Range']  # Target as placeholder for demand
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train model
+model = RandomForestRegressor(n_estimators=100, random_state=42)
+mo
